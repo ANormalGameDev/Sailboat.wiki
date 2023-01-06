@@ -35,5 +35,6 @@ template <typename ...Ts> class Tween {
         inline Tween<Ts...>& jump_to_end();
         inline Tween<Ts...>& jump_to_start();
 };
+```
 
 The `Tween` class is the core of Sailboat...
