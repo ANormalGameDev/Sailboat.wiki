@@ -1,1 +1,1 @@
-Welcome to the Sailboat wiki!
+// This place is currently under construction //
