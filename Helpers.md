@@ -44,7 +44,20 @@ In the above line of code, we are going to focus on the `via` function. We can s
 ## \# Point
 ```cpp
 template <typename ...Ts> class Point {
-    ...
+    private:
+        typedef traits::tw_traits<Ts...> m_traits;
+    public:
+        typename m_traits::value_type values;
+        typename m_traits::del_arr_type delays;
+        typename m_traits::dur_arr_type durations;
+        typename m_traits::eas_arr_type easings;
+        int at {0};
+
+        bool operator > (int i);
+        bool operator < (int i);
+        Point(Ts... ts);
 };
 ```
+The `Point` class is responsible for holding the different values, their delays, the time needed to reach them, etc. at different points on the timeline. A point is created when a `Tween` object is created and every time the `to` function is called.
 
+If you are wondering why points have comparison operators, it is to enable point seeking through `std::lower_bound()`. The comparison operators compare an `int`, which is the step at which you want to seek on the timeline, with the point's position on the timeline.
