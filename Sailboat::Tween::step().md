@@ -6,7 +6,7 @@ template <typename ...Ts> const typename traits::tw_traits<Ts...>::value_type Tw
 The `Sailboat::Tween::step()` function is used for stepping by a specific amount. It steps backwards if the provided value is negative, and forwards if the provided value is positive.
 
 ## # Returns
-The new values obtained after stepping.
+The new values obtained after stepping in a `std::array` if the values used for initialization were of the same type, or a `std::tuple` if they weren't.
 
 ## # Parameters
 |<div align="center">Name</div>|<div align="center">Type</div>|<div align="center">Description</div>|
