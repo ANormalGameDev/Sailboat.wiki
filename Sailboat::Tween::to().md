@@ -34,3 +34,6 @@ auto tw = Sailboat::from(0, 'a', 30.0).to(100, 20.0, 'z').in(10);
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 20.0, 10).in(10);
 // Corresponding arguments are not of same type.
 ```
+
+## # Related Functions
+- [`Sailboat::from()`](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::from())
