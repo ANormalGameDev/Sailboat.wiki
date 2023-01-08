@@ -22,7 +22,7 @@ A reference to its parent class.
 ## # Examples
 ```cpp
 auto tw = Sailboat::from(45).to(-45).in(100);
-// The value (45) to reach its target (-45) in 100 steps.
+// The value (45) will reach its target (-45) in 100 steps.
 ```
 ```cpp
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10);
