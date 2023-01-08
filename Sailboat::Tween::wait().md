@@ -1,11 +1,3 @@
-## # Known Bug
-```cpp
-auto tw = Sailboat::from('h', 'e', 'l', 'l', 'o').to('w', 'o', 'r', 'l', 'd').in(10, 16, 10, 10, 10).wait(8, 4, 0, 1, 3).via(Lerp).on_step([](char a, char b, char c, char d, char e){ std::cout << a << b << "\n"; });
-std::cout << tw.length() << "\n";
-``` 
-The above code returns 24 when the expected output is 20.
----
-
 ```cpp
 template <typename ...Ts>
 template <typename I> inline Tween<Ts...>& Tween<Ts...>::wait(I time);
@@ -15,7 +7,7 @@ template <typename ...Is> Tween<Ts...>& Tween<Ts...>::wait(Is... is);
 ```
 
 ## # Description
-The `Sailboat::Tween::wait()` is used for specifying delays for the values of a `Tween` object _i.e._ specifying the number of steps a value should wait before starting to move towards its target.
+The `Sailboat::Tween::wait()` is used for specifying delays for the values of a `Tween` object _i.e._ specifying the number of steps a value should wait before starting to move towards its target. This function should always be called after `Sailboat::Tween::in()` to avoid unexpected behaviors.
 
 **Note:** The value will wait for the number of steps specified as its delay and then reach its target in its specified duration. See examples.
 
@@ -48,20 +40,26 @@ auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10).wait(-5);
 // So the total number of steps taken to reach the targets will be 10.
 ```
 ```cpp
-auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, 2, 3);
-// The first value (0) will wait for 5 steps and then reach its target (100) in the next 10 steps;
-// The second value ('a') will wait for 2 steps and then reach its target ('z') in the next 5 steps;
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(2, 8, 3);
+// The first value (0) will wait for 2 steps and then reach its target (100) in the next 10 steps;
+// The second value ('a') will wait for 8 steps and then reach its target ('z') in the next 5 steps;
 // and the third value (30.0) will wait for 3 steps and then reach its target (-10.0) in the next 20 steps;
 //
-// // Pending completion //
+// The total number of steps taken to reach the targets will be the largest sum of a pair of corresponding
+// duration and delay, which is (5 + 8) or 13 in this case.
 ```
 ```cpp
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, -2, -3);
 // The first value (0) will wait for 5 steps and then reach its target (100) in the next 10 steps;
-// The second value ('a') will wait for -2 steps i.e. jump forward 2 steps and then reach its target ('z') in the next (5 - 2) or 3 steps;
-// and the third value (30.0) will wait for -3 steps i.e. jump forward 3 steps and then reach its target (-10.0) in the next (20 - 3) or 17 steps;
-//
-// // Pending completion //
+
+// The second value ('a') will wait for -2 steps i.e. jump forward 2 steps and then reach its target ('z')
+// in the next (5 - 2) or 3 steps;
+
+// and the third value (30.0) will wait for -3 steps i.e. jump forward 3 steps and then reach its
+// target (-10.0) in the next (20 - 3) or 17 steps;
+
+// The total number of steps taken to reach the targets will be the largest sum of a pair of corresponding
+// duration and delay, which is (10 + 5) or 15 in this case.
 ```
 
 ## # Invalid Examples
@@ -72,6 +70,10 @@ auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5,
 ```cpp
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, 2, 3, 10);
 // Invalid number of delays provided, should have either been 1 or 3
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).wait(2, 8, 3).in(10, 5, 20);
+// Though technically valid, this results in the 'Tween' object thinking that it is longer than it actually is
 ```
 
 ## # Related Functions
