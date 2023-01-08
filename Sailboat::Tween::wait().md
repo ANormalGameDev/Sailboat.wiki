@@ -1,0 +1,62 @@
+## # Known Bug
+```cpp
+auto tw = Sailboat::from('h', 'e', 'l', 'l', 'o').to('w', 'o', 'r', 'l', 'd').in(10, 16, 10, 10, 10).wait(8, 4, 0, 1, 3).via(Lerp).on_step([](char a, char b, char c, char d, char e){ std::cout << a << b << "\n"; });
+std::cout << tw.length() << "\n";
+``` 
+The above code returns 24 when the expected output is 20.
+---
+
+```cpp
+template <typename ...Ts>
+template <typename I> inline Tween<Ts...>& Tween<Ts...>::wait(I time);
+
+template <typename ...Ts>
+template <typename ...Is> Tween<Ts...>& Tween<Ts...>::wait(Is... is);
+```
+
+## # Description
+The `Sailboat::Tween::wait()` is used for specifying delays for the values of a `Tween` object _i.e._ specifying the number of steps a value should wait before starting to move towards its target.
+
+**Note:** The value will wait for the number of steps specified as its delay and then reach its target in its specified duration. See examples.
+
+## # Parameters
+|<div align="center">Name</div>|<div align="center">Type</div>|<div align="center">Description</div>|
+|:---|:---|:---|
+|`time`|`I`|The delay for interpolation of every value being interpolated by the `Tween` object. |
+|<div align="center">_or_</div>||
+|`is`|`Is...`|Specific delays for interpolation of each value being interpolated by the `Tween` object. Multiple integers (yes, both positive and negative!) can be provided if multiple values were used for initialization, however, the number of values provided should be the same as the number of arguments passed to `Sailboat::from()`. |
+
+## # Examples
+```cpp
+auto tw = Sailboat::from(45).to(-45).in(100).wait(5);
+// The value (45) to reach its target (-45) in 100 steps after waiting for 5 steps.
+// So the total number of steps taken to reach the target will be 105.
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10).wait(5);
+// Every value will take 10 steps to reach their target after waiting for 5 steps.
+// So the total number of steps taken to reach the targets will be 15.
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, 2, 3);
+// The first value (0) will wait for 5 steps and then reach its target (100) in the next 10 steps;
+// The second value ('a') will wait for 2 steps and then reach its target ('z') in the next 5 steps;
+// and the third value (30.0) will wait for 3 steps and then reach its target (-10.0) in the next 20 steps;
+//
+// // Pending completion //
+```
+
+## # Invalid Examples
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, 2);
+// Invalid number of delays provided, should have either been 1 or 3
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, 2, 3, 10);
+// Invalid number of delays provided, should have either been 1 or 3
+```
+
+## # Related Functions
+- [Sailboat::from()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::from())
+- [Sailboat::Tween::to()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::to())
+- [Sailboat::Tween::in()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::in())
