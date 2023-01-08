@@ -36,4 +36,4 @@ auto tw = Sailboat::from(0, 'a', 30.0).to(100, 20.0, 10).in(10);
 ```
 
 ## # Related Functions
-- [`Sailboat::from()`](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::from())
+- [Sailboat::from()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::from())
