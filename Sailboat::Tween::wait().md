@@ -33,15 +33,33 @@ auto tw = Sailboat::from(45).to(-45).in(100).wait(5);
 // So the total number of steps taken to reach the target will be 105.
 ```
 ```cpp
+auto tw = Sailboat::from(45).to(-45).in(100).wait(-5);
+// The value (45) to reach its target (-45) in (100 - 5) or 95 steps after waiting for -5 steps i.e. jumping forward 5 steps.
+// So the total number of steps taken to reach the target will be 100.
+```
+```cpp
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10).wait(5);
 // Every value will take 10 steps to reach their target after waiting for 5 steps.
 // So the total number of steps taken to reach the targets will be 15.
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10).wait(-5);
+// Every value will take (10 - 5) or 5 steps to reach their target after waiting for -5 steps i.e. jumping forward 5 steps
+// So the total number of steps taken to reach the targets will be 10.
 ```
 ```cpp
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, 2, 3);
 // The first value (0) will wait for 5 steps and then reach its target (100) in the next 10 steps;
 // The second value ('a') will wait for 2 steps and then reach its target ('z') in the next 5 steps;
 // and the third value (30.0) will wait for 3 steps and then reach its target (-10.0) in the next 20 steps;
+//
+// // Pending completion //
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20).wait(5, -2, -3);
+// The first value (0) will wait for 5 steps and then reach its target (100) in the next 10 steps;
+// The second value ('a') will wait for -2 steps i.e. jump forward 2 steps and then reach its target ('z') in the next (5 - 2) or 3 steps;
+// and the third value (30.0) will wait for -3 steps i.e. jump forward 3 steps and then reach its target (-10.0) in the next (20 - 3) or 17 steps;
 //
 // // Pending completion //
 ```
