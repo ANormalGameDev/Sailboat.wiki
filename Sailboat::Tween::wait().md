@@ -11,6 +11,9 @@ The `Sailboat::Tween::wait()` is used for specifying delays for the values of a 
 
 **Note:** The value will wait for the number of steps specified as its delay and then reach its target in its specified duration. See examples.
 
+## # Returns
+A reference to its parent class.
+
 ## # Parameters
 |<div align="center">Name</div>|<div align="center">Type</div>|<div align="center">Description</div>|
 |:---|:---|:---|
