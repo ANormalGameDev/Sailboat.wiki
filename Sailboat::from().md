@@ -10,11 +10,14 @@ The `Sailboat::from()` function is used for initializing a new `Tween` object wi
 A new object of type `Tween` initialized with the provided initial values.
 
 ## # Parameters
-|Name|<div align="center">Type</div>|<div align="center">Description</div>|
+|<div align="center">Name</div>|<div align="center">Type</div>|<div align="center">Description</div>|
 |:---|:---|:---|
 |`ts`|`Ts...`|Initial values of the `Tween` object. Multiple values of any type can be provided.|
 
 ## # Examples
 ```cpp
-auto tw = Sailboat::from(0, 'a').to(100, 'z').in(10);
+auto tw = Sailboat::from(45).to(-45).in(100);
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10);
 ```
