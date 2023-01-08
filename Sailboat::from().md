@@ -21,3 +21,6 @@ auto tw = Sailboat::from(45).to(-45).in(100);
 ```cpp
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10);
 ```
+
+## # Related Functions
+- [Sailboat::Tween::to()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::to())
