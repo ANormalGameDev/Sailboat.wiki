@@ -34,3 +34,17 @@ auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 5, 20);
 // The second value ('a') will take 5 steps to reach its target ('z');
 // and the third value (30.0) will take 20 steps to reach its target (-10.0).
 ```
+
+## # Invalid Examples
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 20);
+// Invalid number of durations provided, should have either been 1 or 3
+```
+```cpp
+auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10, 20, 30, 40);
+// Invalid number of durations provided, should have either been 1 or 3
+```
+
+## # Related Functions
+- [Sailboat::from()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::from())
+- [Sailboat::Tween::to()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::to())
