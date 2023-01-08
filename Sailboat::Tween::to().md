@@ -2,7 +2,7 @@
 template <typename ...Ts> Tween<Ts...>& Tween<Ts...>::to(Ts... ts);
 ```
 ## # Description
-The `Sailboat::to()` function is used for specifying the next target values for a `Tween` object.
+The `Sailboat::Tween::to()` function is used for specifying the next target values for a `Tween` object.
 
 ## # Returns
 A reference to its parent class.
