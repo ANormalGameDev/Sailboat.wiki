@@ -8,6 +8,9 @@ template <typename F, typename F1, typename ...Fs> inline Tween<Ts...>& Tween<Ts
 ## # Description
 The `Sailboat::Tween::via()` function is used for specifying easing functions for interpolation of the values of the `Tween` object.
 
+## # Returns
+A reference to its parent class.
+
 ## # Parameters
 |<div align="center">Name</div>|<div align="center">Type</div>|<div align="center">Description</div>|
 |:---|:---|:---|
