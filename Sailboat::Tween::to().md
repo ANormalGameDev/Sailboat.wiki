@@ -15,9 +15,13 @@ A reference to its parent class.
 ## # Examples
 ```cpp
 auto tw = Sailboat::from(45).to(-45).in(100);
+// 45 will be interpolated to -45
 ```
 ```cpp
 auto tw = Sailboat::from(0, 'a', 30.0).to(100, 'z', -10.0).in(10);
+// 0 will be interpolated to 100;
+// 'a' will be interpolated to 'z';
+// and 30.0 will be interpolated to -10.0.
 ```
 
 ## # Invalid Examples
