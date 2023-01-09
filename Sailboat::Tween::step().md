@@ -34,3 +34,4 @@ tw.step(2, true);  // Step forward by 2 and suppress the on_step callback.
 - [Sailboat::Tween::to()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::to())
 - [Sailboat::Tween::in()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::in())
 - [Sailboat::Tween::on_step()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::on_step())
+- [Sailboat::Tween::jump()](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::jump())
