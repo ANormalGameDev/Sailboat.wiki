@@ -8,6 +8,11 @@ The `Sailboat::Tween::jump()` function is used for stepping by a specific amount
 ## # Returns
 A reference to its parent class.
 
+## # Parameters
+|<div align="center">Name</div>|<div align="center">Type</div>|<div align="center">Description</div>|
+|:---|:---|:---|
+|`by`|`int`|The amount that the `Tween` object should jump by.|
+
 ## # Examples
 ```cpp
 auto tw = Sailboat::from(0).to(100).in(99);
