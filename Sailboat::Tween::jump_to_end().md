@@ -3,7 +3,7 @@ template <typename ...Ts> Tween<Ts...>& Tween<Ts...>::jump_to_end();
 ```
 
 ## # Description
-The `Sailboat::Tween::jump_to_end()` function is used for jumping to the last frame of the `Tween` object. It does not return the new values obtained after the jump, so if you want to get them, you can use the `Sailboat::Tween::step()` function with `<length> - <at> + 1` as the amount to step by and `suppress_cb` set to `true`.
+The `Sailboat::Tween::jump_to_end()` function is used for jumping to the last frame of the `Tween` object. It does not return the new values obtained after the jump, so if you want to get them, you can use the `Sailboat::Tween::step()` function with '[<length>](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::length()) - [<at>](https://github.com/ANormalGameDev/Sailboat/wiki/Sailboat::Tween::at()) + 1' as the amount to step by and `suppress_cb` set to `true`.
 
 ## # Returns
 A reference to its parent class.
